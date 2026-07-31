@@ -7,20 +7,29 @@ interface MuseumCardProps {
 
 function MuseumCard({ museum }: MuseumCardProps) {
     return (
-        <article>
+        <article className="museum-card">
             <img
+                className="museum-card__image"
                 src={`/${museum.image}`}
-                alt={museum.name} />
-            <h2>{museum.name}</h2>
+                alt={museum.name}
+            />
 
-            <p>
-                <strong>Ville :</strong> {museum.city}
-            </p>
+            <div className="museum-card__body">
+                <h2>{museum.name}</h2>
 
-            <Link to={`/details/${museum.id}`}>
-                Voir les détail
-            </Link>
-        </article >
+                <div className="museum-card__meta">
+                    <span className="museum-card__city">
+                        <span className="museum-card__location-dot" aria-hidden="true" />
+                        {museum.city}
+                    </span>
+                    <span>{museum.domain}</span>
+                </div>
+
+                <Link className="museum-card__link" to={`/details/${museum.id}`}>
+                    Découvrir
+                </Link>
+            </div>
+        </article>
     );
 }
 
