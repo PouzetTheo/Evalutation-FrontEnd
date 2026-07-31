@@ -53,7 +53,7 @@ function MuseumDetailsPage() {
                     <h2>Guide d'accessibilité</h2>
 
                     <p>
-                        <strong>Accès :</strong>{' '}
+                        Accès :{' '}
                         {museum.accessibilityGuide.access}
                     </p>
 
