@@ -1,0 +1,32 @@
+@startuml
+left to right direction
+
+actor "Visiteur" as Visitor
+actor "Utilisateur connecté" as User
+actor "Responsable d'établissement" as Admin
+
+User --|> Visitor
+rectangle "Museum Explorer"{
+usecase "consulter la liste des musée" as UC1
+usecase "Rechercher un musée(nom,ville,domaine)" as UC2
+usecase "Consulter la fiche d'un musée" as UC3
+usecase "Consulter le guide d'accessibilité" as UC4
+usecase "Enrengistré un musée dans sa sélection" as UC5 
+usecase "Ajouter un musée" as UC6
+usecase "Modifier les informations d'un musée" as UC7
+usecase "Ajouter une exposition a un musée" as UC8
+}
+Visitor --> UC1
+Visitor --> UC2
+Visitor --> UC3
+Visitor --> UC4
+
+UC3 .> UC4 : <<extend>>
+
+User --> UC5
+
+Admin --> UC6
+Admin --> UC7
+Admin --> UC8
+  
+@enduml
